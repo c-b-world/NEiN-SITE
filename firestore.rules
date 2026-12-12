@@ -1,0 +1,371 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'y0h4kun0@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isValidDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list &&
+        arr.size() <= maxLen &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 300));
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Pillar 2: Anti-Update-Gap)
+    // -------------------------------------------------------------------------
+    function isValidArticle(data, docId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'type', 'title', 'summary', 'content', 'category',
+          'tags', 'thumbnailUrl', 'thumbnailAlt', 'author', 'publishedAt',
+          'updatedAt', 'pinned', 'status', 'createdBy', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'type', 'title', 'summary', 'content', 'category',
+          'tags', 'thumbnailUrl', 'thumbnailAlt', 'author', 'publishedAt',
+          'updatedAt', 'pinned', 'status', 'createdBy', 'serverUpdatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 160 && data.slug.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.type in ['news', 'blog'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.summary is string && data.summary.size() <= 500 &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 60000 &&
+        data.category in [
+          'important', 'update', 'maintenance', 'incident', 'service', 'other',
+          'engineering', 'design', 'accessibility', 'operations', 'release-note'
+        ] &&
+        isBoundedStringList(data.tags, 12) &&
+        data.thumbnailUrl is string && data.thumbnailUrl.size() <= 512 &&
+        data.thumbnailAlt is string && data.thumbnailAlt.size() <= 240 &&
+        data.author is string && data.author.size() >= 1 && data.author.size() <= 120 &&
+        isValidDateString(data.publishedAt) &&
+        isValidDateString(data.updatedAt) &&
+        data.pinned is bool &&
+        data.status in ['published', 'draft', 'private'] &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidRelease(data, docId) {
+      return data.keys().hasAll([
+          'id', 'version', 'releaseDate', 'title', 'summary', 'added',
+          'improved', 'fixed', 'knownIssues', 'importantNotes', 'status',
+          'createdBy', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'version', 'releaseDate', 'title', 'summary', 'added',
+          'improved', 'fixed', 'knownIssues', 'importantNotes', 'status',
+          'createdBy', 'serverUpdatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.version is string && data.version.size() >= 1 && data.version.size() <= 64 &&
+        isValidDateString(data.releaseDate) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.summary is string && data.summary.size() <= 1000 &&
+        isBoundedStringList(data.added, 30) &&
+        isBoundedStringList(data.improved, 30) &&
+        isBoundedStringList(data.fixed, 30) &&
+        isBoundedStringList(data.knownIssues, 30) &&
+        isBoundedStringList(data.importantNotes, 30) &&
+        data.status in ['published', 'draft'] &&
+        data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128 &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidServiceStatus(data, docId) {
+      return data.keys().hasAll([
+          'id', 'name', 'description', 'manualStatus', 'manualMessage',
+          'updatedAt', 'probeUrl', 'supportsAutoProbe', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'description', 'manualStatus', 'manualMessage',
+          'updatedAt', 'probeUrl', 'supportsAutoProbe', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 140 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.manualStatus in ['operational', 'degraded', 'outage', 'maintenance', 'unknown'] &&
+        data.manualMessage is string && data.manualMessage.size() <= 500 &&
+        data.updatedAt is string && data.updatedAt.size() >= 1 && data.updatedAt.size() <= 64 &&
+        data.probeUrl is string && data.probeUrl.size() <= 512 &&
+        data.supportsAutoProbe is bool &&
+        data.isPublic is bool &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidFaq(data, docId) {
+      return data.keys().hasAll([
+          'id', 'category', 'question', 'answer', 'order', 'updatedAt',
+          'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'category', 'question', 'answer', 'order', 'updatedAt',
+          'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.category in ['faq', 'setup', 'notifications', 'map-generation', 'troubleshooting'] &&
+        data.question is string && data.question.size() >= 1 && data.question.size() <= 300 &&
+        data.answer is string && data.answer.size() >= 1 && data.answer.size() <= 6000 &&
+        data.order is number && data.order >= 0 && data.order <= 10000 &&
+        isValidDateString(data.updatedAt) &&
+        data.isPublic is bool &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidPolicy(data, docId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'title', 'enactedAt', 'effectiveAt', 'revisedAt',
+          'version', 'migrationStatus', 'content', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'slug', 'title', 'enactedAt', 'effectiveAt', 'revisedAt',
+          'version', 'migrationStatus', 'content', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.id == docId &&
+        isValidId(data.id) &&
+        data.slug in ['terms', 'privacy', 'security', 'disclaimer', 'license', 'external-services'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.enactedAt is string && data.enactedAt.size() <= 40 &&
+        data.effectiveAt is string && data.effectiveAt.size() <= 40 &&
+        data.revisedAt is string && data.revisedAt.size() <= 40 &&
+        data.version is string && data.version.size() >= 1 && data.version.size() <= 40 &&
+        data.migrationStatus in ['verified', 'pending-migration'] &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 60000 &&
+        data.isPublic is bool &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidContactMap(c) {
+      return c is map &&
+        c.keys().hasAll(['generalUrl', 'generalEmail', 'bugReportUrl', 'securityReportUrl', 'securityEmail', 'note']) &&
+        c.keys().hasOnly(['generalUrl', 'generalEmail', 'bugReportUrl', 'securityReportUrl', 'securityEmail', 'note']) &&
+        c.generalUrl is string && c.generalUrl.size() <= 512 &&
+        c.generalEmail is string && c.generalEmail.size() <= 254 &&
+        c.bugReportUrl is string && c.bugReportUrl.size() <= 512 &&
+        c.securityReportUrl is string && c.securityReportUrl.size() <= 512 &&
+        c.securityEmail is string && c.securityEmail.size() <= 254 &&
+        c.note is string && c.note.size() <= 500;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'siteName', 'organizationName', 'catchphrase', 'serviceDescription',
+          'logoText', 'logoImageUrl', 'appLaunchUrl', 'footerCopyright',
+          'footerDisclaimer', 'contact', 'relatedLinks', 'maintenanceNotice',
+          'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'siteName', 'organizationName', 'catchphrase', 'serviceDescription',
+          'logoText', 'logoImageUrl', 'appLaunchUrl', 'footerCopyright',
+          'footerDisclaimer', 'contact', 'relatedLinks', 'maintenanceNotice',
+          'isPublic', 'serverUpdatedAt'
+        ]) &&
+        data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 120 &&
+        data.organizationName is string && data.organizationName.size() >= 1 && data.organizationName.size() <= 120 &&
+        data.catchphrase is string && data.catchphrase.size() <= 240 &&
+        data.serviceDescription is string && data.serviceDescription.size() <= 1000 &&
+        data.logoText is string && data.logoText.size() >= 1 && data.logoText.size() <= 40 &&
+        data.logoImageUrl is string && data.logoImageUrl.size() <= 512 &&
+        data.appLaunchUrl is string && data.appLaunchUrl.size() >= 1 && data.appLaunchUrl.size() <= 512 &&
+        data.footerCopyright is string && data.footerCopyright.size() <= 200 &&
+        data.footerDisclaimer is string && data.footerDisclaimer.size() <= 1000 &&
+        isValidContactMap(data.contact) &&
+        data.relatedLinks is list && data.relatedLinks.size() <= 20 &&
+        (data.relatedLinks.size() == 0 || data.relatedLinks[0] is map) &&
+        data.maintenanceNotice is map &&
+        data.maintenanceNotice.keys().hasAll(['enabled', 'message', 'scheduledAt', 'severity']) &&
+        data.maintenanceNotice.keys().hasOnly(['enabled', 'message', 'scheduledAt', 'severity']) &&
+        data.maintenanceNotice.enabled is bool &&
+        data.maintenanceNotice.message is string && data.maintenanceNotice.message.size() <= 300 &&
+        data.maintenanceNotice.scheduledAt is string && data.maintenanceNotice.scheduledAt.size() <= 100 &&
+        data.maintenanceNotice.severity in ['info', 'warning'] &&
+        data.isPublic is bool &&
+        data.serverUpdatedAt == request.time;
+    }
+
+    function isValidAdminUser(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+        data.uid == uid &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.role == 'admin' &&
+        data.createdAt == request.time;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidArticle(incoming(), articleId) &&
+        incoming().createdBy == request.auth.uid &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(articleId) &&
+        isValidArticle(incoming(), articleId) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'type', 'title', 'summary', 'content', 'category', 'tags',
+          'thumbnailUrl', 'thumbnailAlt', 'author', 'publishedAt', 'updatedAt',
+          'pinned', 'status', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(articleId) && isAdmin();
+    }
+
+    match /releases/{releaseId} {
+      allow get: if isValidId(releaseId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(releaseId) &&
+        isValidRelease(incoming(), releaseId) &&
+        incoming().createdBy == request.auth.uid &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(releaseId) &&
+        isValidRelease(incoming(), releaseId) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'version', 'releaseDate', 'title', 'summary', 'added', 'improved',
+          'fixed', 'knownIssues', 'importantNotes', 'status', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(releaseId) && isAdmin();
+    }
+
+    match /service_statuses/{statusId} {
+      allow get: if isValidId(statusId) && (existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(statusId) &&
+        isValidServiceStatus(incoming(), statusId) &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(statusId) &&
+        isValidServiceStatus(incoming(), statusId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'description', 'manualStatus', 'manualMessage',
+          'updatedAt', 'probeUrl', 'supportsAutoProbe', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(statusId) && isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(faqId) &&
+        isValidFaq(incoming(), faqId) &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(faqId) &&
+        isValidFaq(incoming(), faqId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'question', 'answer', 'order', 'updatedAt', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(faqId) && isAdmin();
+    }
+
+    match /policies/{policyId} {
+      allow get: if isValidId(policyId) && (existing().isPublic == true || isAdmin());
+      allow list: if existing().isPublic == true || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(policyId) &&
+        isValidPolicy(incoming(), policyId) &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(policyId) &&
+        isValidPolicy(incoming(), policyId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'title', 'enactedAt', 'effectiveAt', 'revisedAt',
+          'version', 'migrationStatus', 'content', 'isPublic', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(policyId) && isAdmin();
+    }
+
+    match /site_settings/{settingId} {
+      allow get: if settingId == 'main' && (resource == null || existing().isPublic == true || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        settingId == 'main' &&
+        isValidSiteSettings(incoming()) &&
+        isAdmin();
+      allow update: if isSignedIn() &&
+        settingId == 'main' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'siteName', 'organizationName', 'catchphrase', 'serviceDescription',
+          'logoText', 'logoImageUrl', 'appLaunchUrl', 'footerCopyright',
+          'footerDisclaimer', 'contact', 'relatedLinks', 'maintenanceNotice',
+          'isPublic', 'serverUpdatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
+    }
+
+    // Pillar 6: PII Isolation — Admin user registry
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(uid) &&
+        isValidAdminUser(incoming(), uid) &&
+        isBootstrappedAdmin();
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(uid) && isBootstrappedAdmin();
+    }
+  }
+}

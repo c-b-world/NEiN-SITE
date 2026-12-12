@@ -1,0 +1,6 @@
+{
+  "name": "NEiN Official Portal",
+  "description": "IDIOが運営するNEiN防災の公式情報ポータル（AURORA NEXT）。サービス概要、機能紹介、お知らせ、開発者ブログ、稼働状況、ヘルプ、ポリシー、NEiN Content Managerを統合。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

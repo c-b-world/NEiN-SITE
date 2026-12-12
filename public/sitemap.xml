@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Replace https://c-b-world.github.io/NEiN-Portal/ with your actual GitHub Pages URL.
+  Note: HashRouter routes (#/news, #/blog, etc.) are client-side fragments; search engines
+  primarily index the root entry document unless static per-page HTML prerendering is added.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://c-b-world.github.io/NEiN-Portal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

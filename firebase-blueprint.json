@@ -1,0 +1,515 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Official news notice or developer blog article published on NEiN Official Portal.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["news", "blog"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "important",
+            "update",
+            "maintenance",
+            "incident",
+            "service",
+            "other",
+            "engineering",
+            "design",
+            "accessibility",
+            "operations",
+            "release-note"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 12 short string tags."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "thumbnailAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "publishedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft", "private"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "type",
+        "title",
+        "summary",
+        "content",
+        "category",
+        "tags",
+        "thumbnailUrl",
+        "thumbnailAlt",
+        "author",
+        "publishedAt",
+        "updatedAt",
+        "pinned",
+        "status",
+        "createdBy",
+        "serverUpdatedAt"
+      ]
+    },
+    "ReleaseNote": {
+      "title": "ReleaseNote",
+      "description": "Versioned release note entry for NEiN Portal and ecosystem updates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "releaseDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "added": {
+          "type": "array"
+        },
+        "improved": {
+          "type": "array"
+        },
+        "fixed": {
+          "type": "array"
+        },
+        "knownIssues": {
+          "type": "array"
+        },
+        "importantNotes": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "releaseDate",
+        "title",
+        "summary",
+        "added",
+        "improved",
+        "fixed",
+        "knownIssues",
+        "importantNotes",
+        "status",
+        "createdBy",
+        "serverUpdatedAt"
+      ]
+    },
+    "ServiceStatus": {
+      "title": "ServiceStatus",
+      "description": "Manually maintained operational status for a NEiN component.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "manualStatus": {
+          "type": "string",
+          "enum": ["operational", "degraded", "outage", "maintenance", "unknown"]
+        },
+        "manualMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "probeUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "supportsAutoProbe": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "manualStatus",
+        "manualMessage",
+        "updatedAt",
+        "probeUrl",
+        "supportsAutoProbe",
+        "isPublic",
+        "serverUpdatedAt"
+      ]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Help center FAQ or setup guide item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["faq", "setup", "notifications", "map-generation", "troubleshooting"]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "order": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "question",
+        "answer",
+        "order",
+        "updatedAt",
+        "isPublic",
+        "serverUpdatedAt"
+      ]
+    },
+    "PolicyDocument": {
+      "title": "PolicyDocument",
+      "description": "Official terms, privacy, security, disclaimer, or license policy document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "enum": ["terms", "privacy", "security", "disclaimer", "license", "external-services"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "enactedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "effectiveAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "revisedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "migrationStatus": {
+          "type": "string",
+          "enum": ["verified", "pending-migration"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "enactedAt",
+        "effectiveAt",
+        "revisedAt",
+        "version",
+        "migrationStatus",
+        "content",
+        "isPublic",
+        "serverUpdatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public portal metadata, maintenance notice banner, contact links, and related links.",
+      "type": "object",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "organizationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "catchphrase": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "serviceDescription": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "logoText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "logoImageUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "appLaunchUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "footerCopyright": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "footerDisclaimer": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "contact": {
+          "type": "object"
+        },
+        "relatedLinks": {
+          "type": "array"
+        },
+        "maintenanceNotice": {
+          "type": "object"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "siteName",
+        "organizationName",
+        "catchphrase",
+        "serviceDescription",
+        "logoText",
+        "logoImageUrl",
+        "appLaunchUrl",
+        "footerCopyright",
+        "footerDisclaimer",
+        "contact",
+        "relatedLinks",
+        "maintenanceNotice",
+        "isPublic",
+        "serverUpdatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "PII-isolated administrator role record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Publicly readable published news and developer blog articles; admin-only drafts and writes."
+    },
+    "/releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/ReleaseNote" },
+      "description": "Versioned release notes; published entries publicly readable, admin-only writes."
+    },
+    "/service_statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/ServiceStatus" },
+      "description": "Manually curated service status components; public read when isPublic is true, admin-only writes."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Help center FAQ items; public read when isPublic is true, admin-only writes."
+    },
+    "/policies/{policyId}": {
+      "schema": { "$ref": "#/entities/PolicyDocument" },
+      "description": "Official policy documents; public read when isPublic is true, admin-only writes."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Singleton public site configuration document at /site_settings/main; admin-only writes."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "PII-isolated admin role registry readable only by self or admin, writable only by bootstrapped admin."
+    }
+  }
+}

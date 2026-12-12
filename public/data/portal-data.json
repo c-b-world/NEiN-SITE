@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.0.0",
+  "exportedAt": "2026-12-12T03:14:50.028Z",
+  "siteSettings": {
+    "siteName": "NEiN Official Portal",
+    "organizationName": "IDIO",
+    "catchphrase": "防災情報に、静かな精度と透明な信頼を。",
+    "serviceDescription": "NEiN防災の公式情報ポータル（AURORA NEXT）。アプリ本体から独立した静的ファースト構成で、サービス概要・お知らせ・開発者ブログ・稼働状況・各種ポリシーを完全無料で提供します。",
+    "logoText": "NEiN",
+    "logoImageUrl": "",
+    "appLaunchUrl": "https://c-b-world.github.io/NEiN/",
+    "footerCopyright": "© 2026 IDIO — NEiN Official Portal. Released under the MIT License.",
+    "footerDisclaimer": "本ポータルおよびNEiNアプリは公的機関による警報・避難指示の代替ではありません。災害時は必ず気象庁・自治体等の公式発表を優先してください。",
+    "contact": {
+      "generalUrl": "",
+      "generalEmail": "",
+      "bugReportUrl": "",
+      "securityReportUrl": "",
+      "securityEmail": "",
+      "note": "既存の正式問い合わせ窓口URL・メールアドレスは未移行のため現在「未設定」としています。管理画面「サイト設定」から公式窓口を設定してください。"
+    },
+    "relatedLinks": [
+      {
+        "id": "nein-app",
+        "label": "NEiN アプリ本体",
+        "url": "https://c-b-world.github.io/NEiN/",
+        "description": "ブラウザから直接起動できるNEiN防災アプリ本体（GitHub Pages配信）。",
+        "category": "service"
+      },
+      {
+        "id": "jma-official",
+        "label": "気象庁（公式）",
+        "url": "https://www.jma.go.jp/",
+        "description": "地震・津波・気象警報・火山情報などの公的機関による一次発表元。",
+        "category": "official-agency"
+      },
+      {
+        "id": "fdma-official",
+        "label": "総務省消防庁（公式）",
+        "url": "https://www.fdma.go.jp/",
+        "description": "全国瞬時警報システム（J-ALERT）や防災マニュアルなどの公的情報。",
+        "category": "official-agency"
+      }
+    ],
+    "maintenanceNotice": {
+      "enabled": false,
+      "message": "",
+      "scheduledAt": "",
+      "severity": "info"
+    }
+  },
+  "articles": [
+    {
+      "id": "news-aurora-next-launch",
+      "slug": "aurora-next-portal-launch",
+      "type": "news",
+      "title": "NEiN公式サイトを刷新し「AURORA NEXT」ポータルを公開しました",
+      "summary": "NEiNアプリ本体から独立した公式情報ポータルを構築。お知らせ、開発者ブログ、稼働状況、ヘルプ、管理システムを完全無料構成で統合しました。",
+      "content": "## 公式情報ポータル刷新の目的\n\nIDIOが運営するNEiN防災では、これまでアプリ本体と同一領域にあった案内情報を分離し、独立した公式情報ポータル **NEiN Official Portal（デザインシステム：AURORA NEXT）** として全面刷新しました。\n\nアプリ本体（[https://c-b-world.github.io/NEiN/](https://c-b-world.github.io/NEiN/)）の既存コードには変更を加えず、案内・障害情報・開発記録・各種ポリシーを安全かつ安定して閲覧できる基盤を目指しています。\n\n## 主な変更点\n\n- **完全無料（ZERO COST）の静的ファースト構成**：GitHub Pagesのみで動作し、外部DB停止時も基本閲覧を維持します。\n- **AURORA NEXT デザインシステム**：高い可読性と透明感を両立し、Classic UI / Liquid Glass UI の体験機能を搭載しました。\n- **アクセシビリティ強化**：文字サイズ100〜200%、高コントラスト、モノクロ、アニメーション軽減、ガラス効果軽減に対応しています。\n- **4言語UI対応**：日本語・英語・中国語（簡体字）・韓国語のインターフェース切り替えに対応しました。\n\n## 今後の予定\n\n既存サイトで公開されている正式ポリシー原文および公式問い合わせ窓口の移行を順次進めてまいります。移行が完了するまでは、該当ページに「未移行・未設定」である旨を明記して運用します。",
+      "category": "important",
+      "tags": [
+        "AURORA NEXT",
+        "公式サイト",
+        "重要"
+      ],
+      "thumbnailUrl": "",
+      "thumbnailAlt": "",
+      "author": "IDIO 運営チーム",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "pinned": true,
+      "status": "published",
+      "translations": {
+        "en": {
+          "title": "Introducing the New NEiN Official Portal — AURORA NEXT",
+          "summary": "We have launched an independent official information portal for NEiN built on a strict zero-cost static-first architecture.",
+          "content": "## Why We Built an Independent Portal\n\nIDIO has rebuilt the official website for NEiN as an independent portal — **NEiN Official Portal (AURORA NEXT)** — completely separated from the core NEiN application codebase.\n\n### Key Highlights\n\n- **Zero-Cost Static-First Architecture**: Hosted on GitHub Pages with full offline/fallback resilience even if optional external services are unavailable.\n- **Interactive UI Preview**: Experience Classic UI, Liquid Glass UI, seasonal backdrops, and color-universal palettes safely inside the portal.\n- **Accessibility Controls**: 100%–200% text scaling, high contrast, monochrome mode, reduced motion, and reduced glass blur."
+        }
+      }
+    },
+    {
+      "id": "news-official-disclaimer",
+      "slug": "disaster-information-official-priority",
+      "type": "news",
+      "title": "【重要】防災情報のご利用にあたって：公的機関の情報を最優先してください",
+      "summary": "NEiNおよび公式サイトは公的機関による警報・避難指示の代替ではありません。災害時の行動判断に関する重要なご案内です。",
+      "content": "## 防災情報サービスとしての位置づけ\n\nNEiNおよびNEiN Official Portalは、災害関連情報の確認を補助する目的で提供されており、**気象庁・都道府県・市区町村などの公的機関が発表する警報・避難指示の代替となるものではありません**。\n\n## ご利用時の留意事項\n\n1. 通信回線の混雑、配信元APIの仕様変更、端末やブラウザの省電力機能等により、情報の到達が遅延または停止する場合があります。\n2. 公式サイト内の製品プレビューおよびデザイン体験機能に表示される災害データは、**すべて架空のデモ・訓練用データ**です。\n3. 地震・津波・豪雨・噴火などの緊急時は、テレビ・ラジオ・防災行政無線・緊急速報メールおよび公的機関の公式ウェブサイトを最優先で確認し、避難行動をとってください。",
+      "category": "important",
+      "tags": [
+        "防災",
+        "免責事項",
+        "公的機関優先"
+      ],
+      "thumbnailUrl": "",
+      "thumbnailAlt": "",
+      "author": "IDIO 防災情報管理",
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-10",
+      "pinned": true,
+      "status": "published"
+    },
+    {
+      "id": "news-status-policy",
+      "slug": "service-status-transparency-policy",
+      "type": "news",
+      "title": "サービス稼働状況ページにおける「手動設定」と「自動確認」の明確化について",
+      "summary": "確認できない外部サービスを「正常」と表示しない方針を採用し、手動設定ステータスとブラウザからの到達確認結果を分離表示します。",
+      "content": "## 透明性を重視した稼働状況表示\n\n防災関連ポータルにおいて、実態を確認できていない外部APIを「正常稼働中」と表示することは、利用者の誤解を招くおそれがあります。\n\n本ポータルの稼働状況ページでは、以下の原則を徹底しています。\n\n- 運営者が確認・入力したステータスは **「手動設定」** として明示します。\n- ブラウザからCORS制約なく到達性を確認できる項目のみ **「自動到達確認」** を実行できます。\n- 確認不能な外部連携先については、推測で正常扱いとせず **「状態不明」** として表示します。",
+      "category": "service",
+      "tags": [
+        "稼働状況",
+        "運用方針"
+      ],
+      "thumbnailUrl": "",
+      "thumbnailAlt": "",
+      "author": "IDIO インフラ担当",
+      "publishedAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "pinned": false,
+      "status": "published"
+    },
+    {
+      "id": "news-cms-v1",
+      "slug": "nein-content-manager-release",
+      "type": "news",
+      "title": "管理システム「NEiN Content Manager」と静的JSON運用ワークフローを公開",
+      "summary": "Supabase未接続でも記事作成・Markdownプレビュー・公開用JSONエクスポートが可能な完全無料CMSを実装しました。",
+      "content": "## データベースなしでも運用できるCMS\n\nNEiN Content Managerは、Supabase Free（認証・RLS対応）との連携に加え、データベースを一切設定しない **ローカル静的編集モード** に対応しています。\n\n- Markdownツールバーと安全なリアルタイムプレビュー（XSS対策済み）\n- 自動下書き保存と未保存離脱警告\n- スキーマバージョン管理付きのJSONエクスポート／インポート\n- ポリシー改定時の公開前確認フロー\n\n書き出した公開用JSONをGitHubリポジトリへコミットするだけで、維持費0円のまま公式サイトを更新できます。",
+      "category": "update",
+      "tags": [
+        "CMS",
+        "アップデート",
+        "ゼロコスト"
+      ],
+      "thumbnailUrl": "",
+      "thumbnailAlt": "",
+      "author": "IDIO 開発チーム",
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-05",
+      "pinned": false,
+      "status": "published"
+    },
+    {
+      "id": "news-maintenance-guide",
+      "slug": "scheduled-maintenance-protocol",
+      "type": "news",
+      "title": "メンテナンス告知および障害発生時の情報発信手順を整備しました",
+      "summary": "計画メンテナンス時のサイト上部告知バナー表示および障害報告の分類ルールを制定しました。",
+      "content": "## メンテナンス・障害時の告知ルール\n\nメンテナンスや障害が発生した際、利用者が状況を即座に把握できるよう、以下の仕組みを整備しました。\n\n1. 計画メンテナンスは管理画面のサイト設定から全ページ共通バナーとして掲出します。\n2. 障害発生時は「お知らせ（障害情報カテゴリ）」と「サービス稼働状況」の双方を更新します。\n3. 外部データベースが停止した場合でも、GitHub Pages上の静的JSONフォールバックによりサイト自体の閲覧は維持されます。",
+      "category": "maintenance",
+      "tags": [
+        "メンテナンス",
+        "障害対応"
+      ],
+      "thumbnailUrl": "",
+      "thumbnailAlt": "",
+      "author": "IDIO 運営チーム",
+      "publishedAt": "2026-11-28",
+      "updatedAt": "2026-11-28",
+      "pinned": false,
+      "status": "published"
+    },
+    {
+      "id": "blog-aurora-next-design",
+      "slug": "designing-aurora-next-for-public-trust",
+      "type": "blog",
+      "title": "AURORA NEXT 設計記：透明感と公共インフラの信頼感をどう両立するか",
+      "summary": "Liquid Glassの美しさを追求しながら、緊急時でも迷わず読めるタイポグラフィ、余白、コントラスト設計の裏側を解説します。",
+      "content": "## 防災ポータルに求められる視覚言語\n\n防災情報のインターフェースには、二つの相反しやすい要件が存在します。平時に開きたくなる洗練された心地よさと、有事に一瞬で要点へ辿り着ける厳格な視認性です。\n\n**AURORA NEXT** では、過剰な発光や装飾的なバッジを徹底的に排し、静かなニュートラルキャンバス（60%）、建築的な構造サーフェス（30%）、明確なアクション導線（10%）の配分を基準としました。\n\n## Liquid Glass と「ガラス効果軽減」の共存\n\n半透明のガラス表現は階層の奥行きを伝えるうえで有効ですが、弱視の利用者や低スペック端末では可読性・描画負荷の課題になり得ます。\n\n### 設計上の3つの制約\n\n1. ガラス面の背景コントラストは常に本文4.5:1以上を確保する。\n2. 1クリックで透過・ぼかしを完全に無効化できる **「ガラス効果軽減」** を全ページに提供する。\n3. カードの中にカードを入れ子にせず、余白と1pxのヘアライン境界で情報を区切る。\n\n## Classic UI と Liquid Glass UI の体験機能\n\n公式サイト内のデザイン体験セクションでは、NEiN本体のソースコードに影響を与えず、軽量な独立デモとしてClassic UIとLiquid Glass UI、季節背景、色覚配慮配色を比較できます。\n\n> 美しさは情報の理解を妨げてはならない。静かな余白こそが、緊急時の判断速度を支える。\n\n今後も利用者のフィードバックをもとに、視認性と操作性の改善を続けていきます。",
+      "category": "design",
+      "tags": [
+        "AURORA NEXT",
+        "Liquid Glass",
+        "UI設計"
+      ],
+      "thumbnailUrl": "/src/assets/images/blog_aurora_design_1797044496011.jpg",
+      "thumbnailAlt": "柔らかな光を透過する積層フロストガラスの建築的マクロ写真",
+      "author": "IDIO デザインチーム",
+      "publishedAt": "2026-12-10",
+      "updatedAt": "2026-12-11",
+      "pinned": true,
+      "status": "published",
+      "translations": {
+        "en": {
+          "title": "Designing AURORA NEXT: Balancing Glass Clarity with Public Trust",
+          "summary": "How we combined translucent architectural surfaces with disciplined contrast, whitespace, and accessibility controls for a disaster-prevention portal.",
+          "content": "## A Calm Visual Language for Disaster Portals\n\nPublic information portals require two qualities at once: an inviting calm aesthetic during ordinary days, and uncompromising clarity during emergencies.\n\n### Three Core Constraints\n\n1. Maintain at least 4.5:1 text contrast on every frosted glass surface.\n2. Provide a one-click **Reduce Glass Blur** mode for low-vision users and low-power devices.\n3. Separate hierarchy with generous whitespace and subtle 1px hairlines instead of nested card boxes."
+        }
+      }
+    },
+    {
+      "id": "blog-zero-cost-architecture",
+      "slug": "zero-cost-resilient-architecture",
+      "type": "blog",
+      "title": "予算0円で止めない公式サイト：静的ファーストと任意Supabase連携の設計",
+      "summary": "有料サーバー・従量課金に一切依存せず、GitHub Pages + 静的JSON + 任意Supabase Freeで高可用な情報ポータルを維持する技術選定。",
+      "content": "## なぜ「完全無料（ZERO COST）」を最優先条件にしたのか\n\n防災関連の個人・コミュニティプロジェクトにおいて、最も深刻な継続リスクは「ランニングコストの増加や無料枠超過による意図しない課金・サービス停止」です。\n\nNEiN Official Portalでは、設計段階から以下の制約を最優先ルールとして定めました。\n\n| 層 | 採用技術 | 外部サービス停止時の挙動 |\n| --- | --- | --- |\n| ホスティング | GitHub Pages（無料） | 静的HTML/JS/CSSとして単独配信 |\n| ルーティング | HashRouter | サブディレクトリ配下でのリロード404を完全防止 |\n| コンテンツ配信 | 静的JSON + 任意Supabase Free | Supabase停止時は静的JSONへ自動フォールバック |\n| 記事描画 | 自作AST Markdownパーサー | `innerHTML`不使用による構造的なXSS防止 |\n\n## 認証とRow Level Security（RLS）の分離\n\nフロントエンドにパスワード照合を埋め込む簡易認証は、静的サイトでは意味を持ちません。\n\n### 二つの正直な運用モード\n\n- **Supabase接続時**：Supabase Auth（一般登録無効）とPostgreSQLのRLS（`is_admin()`関数）によってデータベース側で厳格に書き込みを制限します。\n- **Supabase未接続時**：管理画面は「ローカル静的編集モード」として動作し、ブラウザ内で編集した結果を公開用JSONとしてエクスポートし、GitHubリポジトリへのコミット権限（GitHub側の認証）によって公開を管理します。\n\nこの設計により、セキュリティと0円運用を妥協なく両立できます。",
+      "category": "engineering",
+      "tags": [
+        "GitHub Pages",
+        "Supabase Free",
+        "アーキテクチャ"
+      ],
+      "thumbnailUrl": "/src/assets/images/blog_resilience_arch_1797044497139.jpg",
+      "thumbnailAlt": "夜明けの静かな海岸沿いに建つ日本の気象観測所の建築写真",
+      "author": "IDIO エンジニアリング",
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "pinned": false,
+      "status": "published"
+    },
+    {
+      "id": "blog-color-universal-a11y",
+      "slug": "color-universal-accessibility-approach",
+      "type": "blog",
+      "title": "色だけに頼らない防災UI：色覚多様性・文字200%拡大・キーボード操作の実装",
+      "summary": "WCAG 2.2 AAを目標としたコントラスト設計、CUD配慮配色、フォーカス管理、スクリーンリーダー対応の取り組みを紹介します。",
+      "content": "## 状態伝達で「色だけ」に依存しない原則\n\n地震の震度やサービスの稼働状況は、緑・黄・赤といった色で表現されがちですが、色覚特性を持つ利用者やモノクロ表示環境では区別が困難になります。\n\n本ポータルでは、すべての状態表示において **「色＋明示的なテキストラベル＋意味アイコン」** の3要素を組み合わせています。\n\n## 文字サイズ200%でも崩れないレイアウト\n\n右下の「表示・言語」パネルから文字サイズを100%〜200%まで段階的に変更できます。\n\n### 実装上の工夫\n\n- ルートフォントサイズ（`rem`）を基準に余白と文字を比例スケーリング。\n- ナビゲーションの単一行維持とモバイルドロワーへの適切なフォールバック。\n- 高コントラスト・モノクロ・アニメーション軽減・ガラス効果軽減をLocalStorageに保存し、再訪問時も維持。\n\nなお、外部の専門機関による公式なWCAG準拠監査は未実施であるため、「準拠済み」とは宣言せず、目標基準として継続的に検証と改善を行います。",
+      "category": "accessibility",
+      "tags": [
+        "アクセシビリティ",
+        "色覚多様性",
+        "WCAG"
+      ],
+      "thumbnailUrl": "/src/assets/images/blog_accessibility_color_1797044496485.jpg",
+      "thumbnailAlt": "コバルトブルー・アンバー・スレート・エメラルドの色見本と光学プリズム",
+      "author": "IDIO アクセシビリティWG",
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-04",
+      "pinned": false,
+      "status": "published"
+    }
+  ],
+  "releases": [
+    {
+      "id": "rel-2-0-0",
+      "version": "Portal v2.0.0 (AURORA NEXT)",
+      "releaseDate": "2026-12-11",
+      "title": "NEiN Official Portal 全面刷新",
+      "summary": "NEiNアプリ本体から独立した公式情報ポータルおよびNEiN Content Managerの初回リリース。",
+      "added": [
+        "12ページ構成の公式ポータル（ホーム、概要、機能紹介、お知らせ、ブログ、更新履歴、稼働状況、ヘルプ、ポリシー、お問い合わせ、運営情報、管理画面）",
+        "Classic UI / Liquid Glass UI / 季節別背景 / 色覚配慮配色を切り替えられるインタラクティブデザイン体験機能",
+        "専用管理システム「NEiN Content Manager」（Markdownエディター、リアルタイムプレビュー、自動下書き保存、JSONバックアップ）",
+        "日本語・英語・中国語（簡体字）・韓国語の4言語UIおよびアクセシビリティ設定パネル",
+        "Supabase Free向けSQLスキーマ・RLSポリシーおよびGitHub Pages自動デプロイ設定"
+      ],
+      "improved": [
+        "HashRouter採用によりGitHub Pagesサブディレクトリ配下でのリロード404を解消",
+        "XSS対策済みの独自AST Markdownパーサーにより、外部HTMLサニタイザー依存を削減"
+      ],
+      "fixed": [
+        "外部データベース未接続時でも静的JSONフォールバックで閲覧可能になるよう初期化フローを修正"
+      ],
+      "knownIssues": [
+        "HashRouter構成のため、SNSクローラー向けの記事別動的OGPカード生成には制約があります（詳細はポリシー・READMEに記載）。",
+        "既存サイトの正式ポリシー原文および正式問い合わせ窓口はソース未提供のため未移行状態です。"
+      ],
+      "importantNotes": [
+        "NEiNアプリ本体（https://c-b-world.github.io/NEiN/）のソースコードには一切変更を加えていません。"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "rel-1-4-0",
+      "version": "Portal Concept v1.4.0",
+      "releaseDate": "2026-10-20",
+      "title": "稼働状況表示とアクセシビリティ要件の策定",
+      "summary": "防災情報ポータルとしての透明性基準・手動／自動確認の分離設計を定義しました。",
+      "added": [
+        "稼働状況における5段階ステータス（正常・一部障害・障害発生中・メンテナンス中・状態不明）の定義",
+        "文字サイズ100〜200%・高コントラスト・モノクロ・ガラス効果軽減の設計仕様"
+      ],
+      "improved": [
+        "防災サービスとしての公的機関優先ガイドラインを全ページ共通フッターへ統合"
+      ],
+      "fixed": [],
+      "knownIssues": [],
+      "importantNotes": [
+        "本バージョンは設計マイルストーンの記録であり、NEiNアプリ本体のバージョン番号とは独立しています。"
+      ],
+      "status": "published"
+    }
+  ],
+  "serviceStatuses": [
+    {
+      "id": "nein-app-core",
+      "name": "NEiN アプリ本体",
+      "description": "GitHub Pages上で配信されるNEiN防災Webアプリケーション本体（https://c-b-world.github.io/NEiN/）。",
+      "manualStatus": "unknown",
+      "manualMessage": "運営者による最新の手動確認がまだ記録されていません。下の「到達確認」または本体URLから直接ご確認ください。",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "probeUrl": "https://c-b-world.github.io/NEiN/",
+      "supportsAutoProbe": true
+    },
+    {
+      "id": "nein-official-portal",
+      "name": "NEiN 公式サイト（AURORA NEXT）",
+      "description": "現在閲覧中の公式情報ポータル（静的ホスティング配信）。",
+      "manualStatus": "operational",
+      "manualMessage": "静的配信構成により稼働中（運営者手動設定）。",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "probeUrl": "./data/portal-data.json",
+      "supportsAutoProbe": true
+    },
+    {
+      "id": "article-delivery",
+      "name": "記事配信システム（静的JSON / Supabase）",
+      "description": "お知らせ・ブログ・ポリシーの配信基盤。Supabase未接続時は静的JSONモードで動作します。",
+      "manualStatus": "operational",
+      "manualMessage": "静的JSONデータソースが利用可能です。Supabase Free接続は任意設定となっています。",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "probeUrl": "./data/portal-data.json",
+      "supportsAutoProbe": true
+    },
+    {
+      "id": "external-disaster-apis",
+      "name": "外部防災データ連携API",
+      "description": "NEiNアプリ本体が参照する外部の地震・気象データ提供元。",
+      "manualStatus": "unknown",
+      "manualMessage": "外部APIの稼働状態は公式サイトから直接自動監視していないため「状態不明」としています。実データは公的機関の公式サイトをご確認ください。",
+      "updatedAt": "2026-12-11T00:00:00Z",
+      "probeUrl": null,
+      "supportsAutoProbe": false
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-zero-cost",
+      "category": "faq",
+      "question": "NEiNおよび公式サイトの利用に料金やアカウント登録は必要ですか？",
+      "answer": "いいえ、一般利用者の方は完全無料かつアカウント登録不要ですべての公開情報を閲覧できます。有料プランへの自動移行や課金機能も一切ありません。",
+      "order": 1,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-official-warning",
+      "category": "faq",
+      "question": "NEiNだけで緊急地震速報や避難指示を確認しても大丈夫ですか？",
+      "answer": "いいえ。NEiNは公的機関の警報を代替するものではありません。通信障害やブラウザ制限により通知が遅れる場合があるため、必ず気象庁・自治体・緊急速報メール・テレビ・ラジオ等の公的手段を最優先で併用してください。",
+      "order": 2,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-setup-browser",
+      "category": "setup",
+      "question": "初期設定：推奨ブラウザと画面表示の調整方法は？",
+      "answer": "最新版のChrome、Edge、Safari、Firefoxでの閲覧を推奨します。画面右下の「表示・言語」ボタンから、ライト／ダーク切替、文字サイズ（100〜200%）、高コントラスト、ガラス効果軽減をお使いの環境に合わせて調整できます。",
+      "order": 3,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-setup-offline",
+      "category": "setup",
+      "question": "Supabaseを設定しなくても公式サイトを自分の環境で起動できますか？",
+      "answer": "はい。Supabaseの環境変数が未設定の場合、自動的にリポジトリ内の静的JSONデータを読み込んで起動します。管理者画面もローカル静的編集モードとして利用でき、編集結果をJSONエクスポートしてGitHubへ反映できます。",
+      "order": 4,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-notifications-delay",
+      "category": "notifications",
+      "question": "通知設定ガイド：通知が届かない・遅延する場合の確認ポイント",
+      "answer": "ブラウザの通知権限が「許可」になっているか、OSの集中モード／おやすみモードが有効になっていないかをご確認ください。また、スマートフォンやノートPCの省電力設定により、バックグラウンドタブの動作が一時停止される場合があります。",
+      "order": 5,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-map-generation",
+      "category": "map-generation",
+      "question": "地図生成ガイド：生成した画像をSNS等へ共有する際の注意点は？",
+      "answer": "実際の災害情報と訓練・テスト用デモ画面を混同させないよう、デモ画像には必ずサンプルである旨を明記してください。また、公的機関の一次情報源や発表時刻を併記することを推奨します。",
+      "order": 6,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-trouble-reload",
+      "category": "troubleshooting",
+      "question": "トラブルシューティング：ページを再読み込みしたら表示が崩れる・古い情報が出る",
+      "answer": "本サイトはHashRouterを採用しているため再読み込みによる404は発生しません。古い内容が残る場合はブラウザのキャッシュをリロードし、ローカル編集モードで保存したデータを初期化したい場合は管理画面の「データ管理」から静的データへリセットしてください。",
+      "order": 7,
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "faq-trouble-slow",
+      "category": "troubleshooting",
+      "question": "トラブルシューティング：古い端末で動作が重いと感じる場合",
+      "answer": "右下の「表示・言語」パネルから「ガラス効果軽減」および「アニメーション軽減」を有効にしてください。透過ぼかしとトランジションを停止し、軽量な表示に切り替わります。",
+      "order": 8,
+      "updatedAt": "2026-12-11"
+    }
+  ],
+  "policies": [
+    {
+      "id": "policy-terms",
+      "slug": "terms",
+      "title": "サービス利用規約",
+      "enactedAt": "未移行（暫定）",
+      "effectiveAt": "未移行（暫定）",
+      "revisedAt": "2026-12-11",
+      "version": "0.1-template",
+      "migrationStatus": "pending-migration",
+      "content": "> **移行ステータス：既存正式原文の反映待ち**  \n> 本ページは既存サイトの正式な利用規約ソースが未提供のため、暫定テンプレートとして構成を保持しています。管理画面の「ポリシー管理」から正式な原文へ差し替えて公開してください。\n\n## 第1条（適用）\n\n本規約は、IDIOが提供する「NEiN Official Portal」および関連案内ページの利用条件を定めるものです。\n\n## 第2条（無料提供と無保証）\n\n本ポータルは完全無料で提供されます。情報の正確性・即時性・完全性・継続性について無条件の保証は行いません。\n\n## 第3条（禁止事項）\n\n- 本サイトおよび外部配信基盤へ過度な負荷をかける行為\n- 架空のデモ・訓練データを実際の災害警報であるかのように流布する行為\n- 法令または公序良俗に反する行為"
+    },
+    {
+      "id": "policy-privacy",
+      "slug": "privacy",
+      "title": "プライバシーポリシー",
+      "enactedAt": "未移行（暫定）",
+      "effectiveAt": "未移行（暫定）",
+      "revisedAt": "2026-12-11",
+      "version": "0.1-template",
+      "migrationStatus": "pending-migration",
+      "content": "> **移行ステータス：既存正式原文の反映待ち**  \n> 既存の正式なプライバシーポリシー原文が提供され次第、原文を維持したまま管理画面より反映してください。\n\n## 1. 取得する情報\n\n- 一般閲覧者の個人情報を本ポータルが自動的に収集・販売することはありません。\n- 言語設定・テーマ・文字サイズ等のアクセシビリティ設定は、お使いのブラウザの `localStorage` にのみ保存され、外部サーバーへ送信されません。\n- ホスティング基盤（GitHub Pages）や任意接続時のSupabase Freeにおいては、各事業者のプライバシーポリシーに基づくアクセスログ処理が行われる場合があります。\n\n## 2. 広告・トラッキング\n\n本ポータルでは有料広告ネットワークや行動追跡トラッカーを使用しません。"
+    },
+    {
+      "id": "policy-security",
+      "slug": "security",
+      "title": "セキュリティポリシー",
+      "enactedAt": "2026-12-11",
+      "effectiveAt": "2026-12-11",
+      "revisedAt": "2026-12-11",
+      "version": "1.0.0",
+      "migrationStatus": "verified",
+      "content": "## 1. セキュリティ設計方針\n\nNEiN Official Portalは、以下の技術的対策を実装しています。\n\n- **XSS対策**：記事・ポリシーのMarkdown描画に `innerHTML` や `dangerouslySetInnerHTML` を使用せず、ASTベースで安全にReact要素へ変換します。`javascript:` / `data:` スキームのURLは拒否します。\n- **秘密情報の非公開**：管理者パスワード、`service_role` キー、GitHubトークン等の秘密情報をフロントエンドや公開JSONに含めません。\n- **アクセス制御**：Supabase接続時はデータベース側のRow Level Security（RLS）により、公開記事のみ一般閲覧可とし、すべての書き込みを検証済み `admin_users` のみに制限します。\n- **安全な外部リンク**：外部サイトへのリンクには `rel=\"noopener noreferrer\"` を付与します。\n\n## 2. GitHub Pages 配信におけるHTTPヘッダーの制約\n\nGitHub Pagesの無料静的ホスティング仕様上、サーバー側から任意のHTTPレスポンスヘッダー（`Content-Security-Policy`、`Strict-Transport-Security` のカスタム指定、`X-Frame-Options`、`Permissions-Policy` 等）を独自設定することはできません。\n\n本ポータルでは、アプリケーションコード側での厳格な入力検証・安全なDOM生成・HTTPS配信の徹底によってこの制約を補完しています。"
+    },
+    {
+      "id": "policy-disclaimer",
+      "slug": "disclaimer",
+      "title": "免責事項（防災情報サービス）",
+      "enactedAt": "2026-12-11",
+      "effectiveAt": "2026-12-11",
+      "revisedAt": "2026-12-11",
+      "version": "1.0.0",
+      "migrationStatus": "verified",
+      "content": "## 1. 公的機関の警報を代替しません\n\nNEiN Official PortalおよびNEiNアプリは、気象庁・国土交通省・都道府県・市区町村などの公的機関による警報・特別警報・避難指示等を代替するものではありません。災害発生時またはそのおそれがある場合は、必ず公的機関の発表を最優先してください。\n\n## 2. 正確性・即時性・可用性\n\n本サービスの情報内容、配信の即時性、および24時間365日の可用性について、運営者（IDIO）は無条件の保証を行いません。本サービスの利用または利用不能によって生じたいかなる損害についても、法令上免責が認められない場合を除き責任を負いません。\n\n## 3. デモ・訓練データの明示\n\n公式サイト内の製品プレビューやデザイン体験機能に表示される地震・気象・警報データは、操作確認用の架空のサンプルデータです。"
+    },
+    {
+      "id": "policy-license",
+      "slug": "license",
+      "title": "ライセンス・第三者クレジット",
+      "enactedAt": "2026-12-11",
+      "effectiveAt": "2026-12-11",
+      "revisedAt": "2026-12-11",
+      "version": "1.0.0",
+      "migrationStatus": "verified",
+      "content": "## プロジェクトライセンス\n\nNEiN Official Portal（AURORA NEXT）のソースコードは、原則として **MIT License** の下で公開・運用できる構成としています（リポジトリ直下の `LICENSE` ファイルをご確認ください）。\n\n## 第三者オープンソースライブラリ\n\n本ポータルは、以下の無料・オープンソースソフトウェアを使用しています。\n\n| ライブラリ / 素材 | ライセンス | 用途 |\n| --- | --- | --- |\n| React / React DOM | MIT | UIコンポーネント構築 |\n| TypeScript | Apache-2.0 | 静的型検査 |\n| Vite | MIT | ビルドツール・開発サーバー |\n| Tailwind CSS | MIT | スタイリング |\n| Lucide Icons | ISC | インターフェースアイコン |\n| Plus Jakarta Sans / Noto Sans JP / JetBrains Mono | SIL OFL 1.1 | Webフォント（Google Fonts） |"
+    },
+    {
+      "id": "policy-external-services",
+      "slug": "external-services",
+      "title": "外部サービスに関する情報",
+      "enactedAt": "2026-12-11",
+      "effectiveAt": "2026-12-11",
+      "revisedAt": "2026-12-11",
+      "version": "1.0.0",
+      "migrationStatus": "verified",
+      "content": "## 利用する無料外部サービスと制約\n\n本ポータルは「ZERO COST POLICY」に基づき、有料課金が自動発生しない無料サービスのみを任意または静的構成で採用しています。\n\n### 1. GitHub Pages / GitHub Actions\n- 公開リポジトリ向けの無料枠を使用してビルドおよび静的ホスティングを行います。\n- HashRouterを使用しているため、個別記事URL（`#/news/...` や `#/blog/...`）に対するSNSクローラー向け動的OGPタグの差し替えには制約があります。記事別OGPが必要な場合は、ビルド時に静的HTMLを生成する方式への拡張が必要です。\n\n### 2. Supabase Free（任意接続）\n- 環境変数が設定された場合のみ接続します。未設定時またはSupabase停止時は、GitHub Pages上の静的JSONデータへ自動的にフォールバックし、閲覧を継続できます。\n\n### 3. Google Fonts\n- 読み込みに失敗した場合でも、OS標準のシステムフォントへフォールバックし、閲覧への支障を防ぎます。"
+    }
+  ]
+}
